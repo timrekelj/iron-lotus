@@ -1,0 +1,13 @@
+"DepotBuildConfig"
+{
+	"DepotID"	"4705331"
+	"ContentRoot"	"/Users/timrekelj/Development/personal/iron-lotus/steampipe/content/windows"
+	"FileMapping"
+	{
+		"LocalPath"	"*"
+		"DepotPath"	"."
+		"recursive"	"1"
+	}
+	"FileExclusion"	".DS_Store"
+	"FileExclusion"	"*.console.exe"
+}

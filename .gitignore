@@ -1,0 +1,11 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/important/
+
+# macOS junk
+.DS_Store
+
+# SteamPipe staged content and upload logs
+/steampipe/content/
+/steampipe/output/

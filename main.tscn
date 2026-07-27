@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://hkbko7pcaxy2"]
+
+[ext_resource type="Texture2D" uid="uid://dgki3xpy7bgl0" path="res://assets/environment/night/moon.png" id="1_moon"]
+[ext_resource type="Texture2D" uid="uid://d3nydvjkf6w4n" path="res://assets/environment/night/clouds.png" id="2_clouds"]
+[ext_resource type="Texture2D" uid="uid://fnxxeiqb667x" path="res://assets/environment/night/mountains.png" id="3_mountains"]
+[ext_resource type="Texture2D" uid="uid://dmuhsdwujrbid" path="res://assets/environment/night/tree.png" id="4_tree"]
+[ext_resource type="Texture2D" uid="uid://df5o0rwynwn1c" path="res://assets/environment/night/floor.png" id="5_floor"]
+[ext_resource type="PackedScene" uid="uid://uotv0h4hdchg" path="res://player.tscn" id="6_player"]
+[ext_resource type="Texture2D" uid="uid://btfnih7x45d1w" path="res://assets/environment/night/edge-tree.png" id="7_5vw27"]
+[ext_resource type="Script" uid="uid://cbcaau6s11wre" path="res://clouds.gd" id="7_clouds_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(597, 20)
+
+[node name="Node2D" type="Node2D" unique_id=2060741876]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=190100215]
+
+[node name="MoonLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=490026527]
+motion_scale = Vector2(0.1, 1)
+motion_mirroring = Vector2(600, 0)
+
+[node name="Moon" type="Sprite2D" parent="ParallaxBackground/MoonLayer" unique_id=1272962298]
+texture = ExtResource("1_moon")
+centered = false
+
+[node name="CloudsLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=932857238]
+motion_scale = Vector2(0.2, 1)
+motion_mirroring = Vector2(600, 0)
+script = ExtResource("7_clouds_script")
+
+[node name="Clouds" type="Sprite2D" parent="ParallaxBackground/CloudsLayer" unique_id=254593622]
+texture = ExtResource("2_clouds")
+centered = false
+
+[node name="MountainsLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1043261269]
+motion_scale = Vector2(0.4, 1)
+motion_mirroring = Vector2(600, 0)
+
+[node name="Mountains" type="Sprite2D" parent="ParallaxBackground/MountainsLayer" unique_id=909019166]
+texture = ExtResource("3_mountains")
+centered = false
+
+[node name="TreesLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1309878596]
+motion_scale = Vector2(0.7, 1)
+motion_mirroring = Vector2(600, 0)
+
+[node name="Tree1" type="Sprite2D" parent="ParallaxBackground/TreesLayer" unique_id=153770911]
+position = Vector2(67, 123)
+texture = ExtResource("4_tree")
+
+[node name="Tree2" type="Sprite2D" parent="ParallaxBackground/TreesLayer" unique_id=1632101870]
+position = Vector2(253, 140)
+texture = ExtResource("4_tree")
+
+[node name="Tree3" type="Sprite2D" parent="ParallaxBackground/TreesLayer" unique_id=327526509]
+position = Vector2(477, 121)
+texture = ExtResource("4_tree")
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=1377961229]
+z_index = 1
+position = Vector2(-141, 145)
+texture = ExtResource("5_floor")
+centered = false
+
+[node name="edge2" type="StaticBody2D" parent="." unique_id=1508677157]
+position = Vector2(303, 168)
+
+[node name="Sprite2D" type="Sprite2D" parent="edge2" unique_id=2019217564]
+position = Vector2(-27, -53)
+texture = ExtResource("7_5vw27")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="edge2" unique_id=1831957619]
+polygon = PackedVector2Array(8, -11, 9, -33, -3, -52, -11, -62, -2, -75, -29, -75, -24, -69, -20, -51, -4, -40, -1, -18, -9, -7, -19, -3, 15, -2)
+
+[node name="edge" type="StaticBody2D" parent="." unique_id=1848996175]
+position = Vector2(1, 155)
+
+[node name="Sprite2D" type="Sprite2D" parent="edge" unique_id=963346087]
+position = Vector2(-22, -52)
+texture = ExtResource("7_5vw27")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="edge" unique_id=1007566643]
+polygon = PackedVector2Array(8, -11, 9, -33, -3, -52, -11, -62, -2, -75, -29, -75, -24, -69, -20, -51, -4, -40, -1, -18, -9, -7, -19, -3, 15, -2)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=873226513]
+position = Vector2(0, 155)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=73847290]
+position = Vector2(158, 9)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="CharacterBody2D" parent="." unique_id=716346041 instance=ExtResource("6_player")]
+position = Vector2(160, 133)
